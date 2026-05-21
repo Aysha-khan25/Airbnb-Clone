@@ -195,3 +195,46 @@
   -webkit-transition: background-position .7s;
   transition: background-position .7s;
 }
+
+/* ===== Review Rating Glow Effect ===== */
+
+.starability-result {
+  transform: scale(1.05);
+  filter: drop-shadow(0 2px 6px rgba(255, 193, 7, 0.4));
+}
+
+.starability-slot > label {
+  transition: transform 0.2s ease;
+}
+
+.starability-slot > label:hover {
+  transform: scale(1.15);
+}
+
+/* Review Card Styling */
+
+.review-card {
+  border: none;
+  border-radius: 18px;
+  padding: 1rem;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.review-username {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #222;
+}
+
+.review-comment {
+  color: #555;
+  line-height: 1.5;
+  margin-top: 0.5rem;
+}

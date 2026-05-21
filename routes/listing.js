@@ -1,44 +1,66 @@
-const express= require("express");
-const router=express.Router();
+const express = require("express");
+const router = express.Router();
+
 const wrapAsync = require("../utils/wrapAsync.js");
-const Listing = require("../models/listing.js");
-const {isLoggedIn, isOwner, validateListing} = require("../middleware.js");
+const { isLoggedIn, isOwner, validateListing } = require("../middleware.js");
 const listingController = require("../controllers/listings.js");
+
 const multer = require("multer");
-const {storage} = require("../cloudConfig.js");
-const upload = multer({storage});
+const { storage } = require("../cloudConfig.js");
 
-router
-    .route("/")
-    .get( wrapAsync(listingController.index)) 
-    .post(
-     isLoggedIn,
-     upload.single("listing[image]"),
-     validateListing,
-     wrapAsync (listingController.createListing) 
-    );
+// ✅ File filter (security)
+const fileFilter = (req, file, cb) => {
+  if (file.mimetype.startsWith("image/")) {
+    cb(null, true);
+  } else {
+    cb(new Error("Only images are allowed!"), false);
+  }
+};
 
-//new route 
-router.get("/new", isLoggedIn,listingController.renderNewForm);
+// ✅ Multer config
+const upload = multer({
+  storage,
+  fileFilter,
+  limits: { fileSize: 2 * 1024 * 1024 } // 2MB limit
+});
 
-router
- .route("/:id")
- .get( wrapAsync(listingController.showListing))
- .put(
-     isLoggedIn,
-     isOwner,
-     upload.single("listing[image]"),
-     validateListing,
-     wrapAsync(listingController.updateListing)
-    )
-    .delete(isLoggedIn,isOwner,wrapAsync(listingController.destroyListing));
+// ================= ROUTES =================
 
-//edit route
-router.get(
-    "/:id/edit",
+// INDEX + CREATE
+router.route("/")
+  .get(wrapAsync(listingController.index))
+  .post(
+    isLoggedIn,
+    validateListing, // ✅ moved before upload
+    upload.single("listing[image]"),
+    wrapAsync(listingController.createListing)
+  );
+
+// NEW FORM
+router.get("/new", isLoggedIn, listingController.renderNewForm);
+
+// SHOW + UPDATE + DELETE
+router.route("/:id")
+  .get(wrapAsync(listingController.showListing))
+  .put(
     isLoggedIn,
     isOwner,
-    wrapAsync(listingController.renderEditForm)
-);    
+    validateListing, // ✅ before upload
+    upload.single("listing[image]"),
+    wrapAsync(listingController.updateListing)
+  )
+  .delete(
+    isLoggedIn,
+    isOwner,
+    wrapAsync(listingController.destroyListing)
+  );
 
-module.exports= router;
+// EDIT FORM
+router.get(
+  "/:id/edit",
+  isLoggedIn,
+  isOwner,
+  wrapAsync(listingController.renderEditForm)
+);
+
+module.exports = router;

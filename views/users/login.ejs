@@ -1,36 +1,73 @@
 <% layout("/layouts/boilerplate") %>
 
-<% if (locals.error) { %>
-  <div class="alert alert-danger col-md-6 offset-md-3 mt-3">
-    <%= error %>
-  </div>
-<% } %>
+<div class="login-page d-flex align-items-center justify-content-center">
 
-<div class="row mt-3">
-    <h1 class="col-md-6 offset-3">Login</h1>
-    <div class="col-6 offset-3">
-        <form action="/login" method="POST" class="needs-validation" novalidate>
-           <div class="mb-3">
-               <label for="username" class="form-label">Username</label>
-               <input 
-                 name="username" 
-                 id="username"
-                 type="text" 
-                 class="form-control"
-                 required   
-                />
-           </div>
-           <div class="mb-3">
-               <label for="password" class="form-label">Password</label>
-               <input 
-                 name="password" 
-                 id="password"
-                 type="password" 
-                 class="form-control"
-                 required   
-                />
-           </div>
-           <button type="submit" class="btn btn-success">Login</button>
-        </form>
+  <div class="login-card shadow-lg">
+
+    <% if (locals.error) { %>
+      <div class="alert alert-danger rounded-4">
+        <%= error %>
+      </div>
+    <% } %>
+
+    <div class="text-center mb-4">
+      <i class="fa-brands fa-airbnb login-icon"></i>
+      <h1 class="fw-bold mt-3">Welcome Back 👋</h1>
+      <p class="text-muted">Login to continue your journey</p>
     </div>
+
+    <form action="/login" method="POST" class="needs-validation" novalidate>
+
+      <div class="mb-4">
+        <label for="username" class="form-label fw-semibold">
+          Username
+        </label>
+
+        <input 
+          name="username" 
+          id="username"
+          type="text" 
+          class="form-control custom-input"
+          placeholder="Enter username"
+          required   
+        />
+
+        <div class="invalid-feedback">
+          Please enter username
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="password" class="form-label fw-semibold">
+          Password
+        </label>
+
+        <input 
+          name="password" 
+          id="password"
+          type="password" 
+          class="form-control custom-input"
+          placeholder="Enter password"
+          required   
+        />
+
+        <div class="invalid-feedback">
+          Please enter password
+        </div>
+      </div>
+
+      <button type="submit" class="btn login-btn w-100">
+        Login
+      </button>
+
+    </form>
+
+    <div class="text-center mt-4">
+      <p class="text-muted mb-0">
+        Don’t have an account?
+        <a href="/signup" class="signup-link">Sign up</a>
+      </p>
+    </div>
+
+  </div>
 </div>

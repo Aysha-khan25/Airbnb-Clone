@@ -1,56 +1,193 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="row mt-5 justify-content-center">
-  <% if (locals.error) { %>
-    <div class="alert alert-danger col-md-6" role="alert">
-      <h4 class="alert-heading"><%= error %></h4>
+<div class="container new-listing-page py-5">
+
+  <!-- Error Alert -->
+  <% if(locals.error) { %>
+    <div class="row justify-content-center mb-4">
+      <div class="col-lg-7">
+        <div class="custom-alert alert alert-danger shadow-sm">
+          <i class="fa-solid fa-circle-exclamation me-2"></i>
+          <%= error %>
+        </div>
+      </div>
     </div>
   <% } %>
-</div>
 
-<div class="row mt-3 justify-content-center">
-  <h1 class="col-12 text-center">Create New Listing</h1>
-  <div class="col-6">
-    <form action="/listings" method="POST" class="needs-validation" novalidate enctype="multipart/form-data">
-      <div class="mb-3">
-        <label for="title" class="form-label">Title</label>
-        <input name="listing[title]" id="title" type="text" class="form-control" required />
-        <div class="invalid-feedback">Please enter a title.</div>
+  <div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+      <div class="new-listing-card shadow-lg">
+
+        <!-- Header -->
+        <div class="new-listing-header text-center">
+          <h1>Create New Listing ✨</h1>
+          <p>Share your beautiful place with travelers</p>
+        </div>
+
+        <!-- Form -->
+        <div class="card-body p-4 p-md-5">
+
+          <form 
+            action="/listings"
+            method="POST"
+            class="needs-validation"
+            novalidate
+            enctype="multipart/form-data"
+          >
+
+            <!-- Title -->
+            <div class="mb-4">
+              <label for="title" class="form-label fw-semibold">
+                Listing Title
+              </label>
+
+              <input
+                name="listing[title]"
+                id="title"
+                type="text"
+                class="form-control custom-input"
+                placeholder="Beautiful Beach Villa"
+                required
+              />
+
+              <div class="invalid-feedback">
+                Please enter a title.
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+              <label for="description" class="form-label fw-semibold">
+                Description
+              </label>
+
+              <textarea
+                name="listing[description]"
+                id="description"
+                rows="5"
+                class="form-control custom-input"
+                placeholder="Describe your amazing property..."
+                required
+              ></textarea>
+
+              <div class="invalid-feedback">
+                Please enter a description.
+              </div>
+            </div>
+
+            <!-- Upload Image -->
+            <div class="mb-4">
+              <label for="image" class="form-label fw-semibold">
+                Upload Image
+              </label>
+
+              <input
+                name="listing[image]"
+                id="image"
+                type="file"
+                class="form-control custom-input"
+              />
+            </div>
+
+            <!-- Price + Country -->
+            <div class="row">
+
+              <div class="col-md-6 mb-4">
+
+                <label for="price" class="form-label fw-semibold">
+                  Price Per Night
+                </label>
+
+                <div class="input-group">
+
+                  <span class="input-group-text">
+                    ₹
+                  </span>
+
+                  <input
+                    name="listing[price]"
+                    id="price"
+                    type="number"
+                    class="form-control custom-input"
+                    placeholder="5000"
+                    required
+                  />
+
+                </div>
+
+                <div class="invalid-feedback">
+                  Please enter a price.
+                </div>
+
+              </div>
+
+              <div class="col-md-6 mb-4">
+
+                <label for="country" class="form-label fw-semibold">
+                  Country
+                </label>
+
+                <input
+                  name="listing[country]"
+                  id="country"
+                  type="text"
+                  class="form-control custom-input"
+                  placeholder="India"
+                  required
+                />
+
+                <div class="invalid-feedback">
+                  Please enter the country.
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Location -->
+            <div class="mb-4">
+
+              <label for="location" class="form-label fw-semibold">
+                Location
+              </label>
+
+              <input
+                name="listing[location]"
+                id="location"
+                type="text"
+                class="form-control custom-input"
+                placeholder="Goa, Mumbai, Paris..."
+                required
+              />
+
+              <div class="invalid-feedback">
+                Please enter the location.
+              </div>
+
+            </div>
+
+            <!-- Button -->
+            <div class="text-center mt-4">
+
+              <button class="btn create-btn px-5 py-3">
+
+                <i class="fa-solid fa-plus me-2"></i>
+
+                Create Listing
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
       </div>
 
-      <div class="mb-3">
-        <label for="description" class="form-label">Description</label>
-        <textarea name="listing[description]" id="description" class="form-control" required></textarea>
-        <div class="invalid-feedback">Please enter a description.</div>
-      </div>
+    </div>
 
-      <div class="mb-3">
-        <label for="image" class="form-label">Image</label>
-        <input name="listing[image]" id="image" type="file" class="form-control" />
-      </div>
-
-      <div class="mb-3">
-        <label for="price" class="form-label">Price</label>
-        <input name="listing[price]" id="price" type="number" class="form-control" required />
-        <div class="invalid-feedback">Please enter a price.</div>
-      </div>
-
-      <div class="mb-3">
-        <label for="country" class="form-label">Country</label>
-        <input name="listing[country]" id="country" type="text" class="form-control" required />
-        <div class="invalid-feedback">Please enter the country.</div>
-      </div>
-
-      <div class="mb-3">
-        <label for="location" class="form-label">Location</label>
-        <input name="listing[location]" id="location" type="text" class="form-control" required />
-        <div class="invalid-feedback">Please enter the location.</div>
-      </div>
-
-      
-
-      <button class="btn btn-success">Create Listing</button>
-    </form>
   </div>
 </div>
 
